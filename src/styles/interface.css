@@ -260,6 +260,10 @@
   opacity: 1;
 }
 
+.cursor.is-over-sound-player {
+  opacity: 0;
+}
+
 .cursor.is-hovering .cursor__ring {
   width: 58px;
   height: 58px;

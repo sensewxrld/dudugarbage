@@ -1,8 +1,8 @@
 import { initScrollEffects } from "./animations/scroll-effects.js";
-import { initStickerPhysics } from "./animations/sticker-physics.js";
+import { initStickerPhysics } from "./animations/sticker-physics.js?v=2";
 import { initHoverEffects } from "./animations/hover-effects.js";
 import { initTextFlicker } from "./animations/text-flicker.js";
-import { initAudioPlayer } from "./components/audio-player.js";
+import { initAudioPlayer } from "./components/audio-player.js?v=4";
 import { initNavigation } from "./components/navigation.js";
 import { initPortfolio } from "./components/portfolio.js";
 

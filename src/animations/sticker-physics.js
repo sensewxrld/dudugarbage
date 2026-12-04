@@ -111,6 +111,17 @@ export function initStickerPhysics() {
         sticker.element.removeEventListener("pointerleave", onStickerLeave);
       });
     });
+    const audioPlayer = document.querySelector(".sound-player");
+    if (audioPlayer) {
+      const onAudioPlayerEnter = () => cursor.classList.add("is-over-sound-player");
+      const onAudioPlayerLeave = () => cursor.classList.remove("is-over-sound-player");
+      audioPlayer.addEventListener("pointerenter", onAudioPlayerEnter);
+      audioPlayer.addEventListener("pointerleave", onAudioPlayerLeave);
+      hoverListeners.push(() => {
+        audioPlayer.removeEventListener("pointerenter", onAudioPlayerEnter);
+        audioPlayer.removeEventListener("pointerleave", onAudioPlayerLeave);
+      });
+    }
     hoverListeners.push(() => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointerup", onPointerUp);
