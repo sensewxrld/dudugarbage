@@ -1,0 +1,140 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.dialog-open {
+  overflow: hidden;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--accent);
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  transform: translateZ(0);
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  padding: 24px var(--gutter);
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.header-mark {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  width: max-content;
+}
+
+.header-mark__symbol {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 0.8;
+  font-style: italic;
+}
+
+.header-mark__caption,
+.header-index,
+.site-nav,
+.eyebrow,
+.hero__coordinates,
+.hero__folio,
+.scroll-cue,
+.section-kicker,
+.about__footnote,
+.filter-bar,
+.work-item__caption,
+.text-link,
+.style-note__label,
+.closing__topline,
+.closing__link,
+.site-footer,
+.art-dialog__close,
+.art-dialog__caption {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.105em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.header-mark__caption {
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+}
+
+.header-index {
+  justify-self: center;
+  padding-top: 5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.site-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(18px, 3vw, 48px);
+}
+
+.site-nav a,
+.site-footer a {
+  transition: opacity 180ms ease;
+}
+
+.site-nav a:hover,
+.site-footer a:hover {
+  opacity: 0.58;
+}
+
+.site-nav sup {
+  margin-left: 2px;
+  font-size: 7px;
+}
+
+.menu-toggle {
+  display: none;
+}
+

@@ -1,0 +1,186 @@
+.closing {
+  position: relative;
+  height: 180svh;
+  background: var(--paper);
+}
+
+.closing__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(10, 10, 10, 0.035), transparent 40%),
+    var(--paper);
+}
+
+.closing__frame {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(82vw, 1300px);
+  height: min(72vh, 830px);
+  overflow: hidden;
+  opacity: 0.82;
+  clip-path: inset(0 round 2px);
+  transform: translate(-50%, -50%) scale(0.74);
+  will-change: transform, clip-path;
+}
+
+.closing__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  transform: scale(1.12);
+  will-change: transform;
+}
+
+.closing__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 9, 9, 0.12), transparent 42%, rgba(9, 9, 9, 0.36));
+}
+
+.closing__topline {
+  position: absolute;
+  top: 12vh;
+  right: var(--gutter);
+  left: var(--gutter);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(10, 10, 10, 0.72);
+}
+
+.closing__title {
+  position: absolute;
+  bottom: 15vh;
+  left: var(--gutter);
+  z-index: 2;
+  opacity: 0.2;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+.closing__title .eyebrow {
+  display: block;
+  margin-bottom: 13px;
+}
+
+.closing__title h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(68px, 15vw, 230px);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.76;
+}
+
+.closing__title sup {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.2em;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+.closing__link {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 12vh;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--ink);
+}
+
+.closing__link span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.contact {
+  min-height: 690px;
+  overflow: hidden;
+  padding-top: 100px;
+  padding-bottom: 125px;
+  background:
+    radial-gradient(ellipse at 67% 67%, rgba(118, 47, 50, 0.03), transparent 34%),
+    var(--surface-alt);
+}
+
+.contact__content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 125px auto 0;
+}
+
+.contact__content > .eyebrow {
+  display: block;
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+
+.contact__content .display-title {
+  font-size: clamp(64px, 10.5vw, 155px);
+}
+
+.contact__content .display-title em {
+  color: var(--muted);
+}
+
+.contact__content > p {
+  max-width: 300px;
+  margin-top: 32px;
+}
+
+.contact__orbit {
+  position: absolute;
+  right: 4vw;
+  bottom: -23%;
+  color: rgba(10, 10, 10, 0.035);
+  font-family: var(--serif);
+  font-size: min(65vw, 800px);
+  font-style: italic;
+  line-height: 0.7;
+  transform: translate3d(0, var(--scroll-parallax, 0px), 0);
+  will-change: transform;
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  align-items: center;
+  min-height: 120px;
+  padding: 25px var(--gutter);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.footer-logo {
+  display: block;
+  width: 95px;
+  height: 42px;
+}
+
+.footer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-footer > :nth-child(3) {
+  justify-self: center;
+}
+
+.site-footer > :last-child {
+  justify-self: end;
+}
+

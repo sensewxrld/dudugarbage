@@ -1,0 +1,53 @@
+.flicker-letter {
+  display: inline;
+  animation: letter-flicker var(--flicker-duration) linear var(--flicker-delay) infinite;
+  animation-play-state: paused;
+}
+
+.display-title .flicker-letter {
+  display: inline;
+}
+
+.flicker-title.is-visible .flicker-letter {
+  animation-play-state: running;
+}
+
+@keyframes letter-flicker {
+  0%,
+  89%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.28;
+  }
+
+  91% {
+    opacity: 0.95;
+  }
+
+  92% {
+    opacity: 0.52;
+  }
+
+  93% {
+    opacity: 1;
+  }
+
+  94.5% {
+    opacity: 0.38;
+  }
+
+  95.5% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker-letter {
+    animation: none;
+    opacity: 1;
+  }
+}

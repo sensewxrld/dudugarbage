@@ -1,0 +1,159 @@
+.tattoo-gallery {
+  padding-top: 115px;
+  padding-bottom: 165px;
+  background:
+    radial-gradient(ellipse at 42% 42%, rgba(10, 10, 10, 0.025), transparent 44%),
+    var(--surface-alt);
+}
+
+.tattoo-gallery[hidden] {
+  display: none;
+}
+
+.tattoo-gallery__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 98px 0 80px;
+}
+
+.tattoo-gallery__heading .display-title {
+  font-size: clamp(58px, 8.5vw, 128px);
+}
+
+.tattoo-gallery__heading .display-title em {
+  color: var(--muted);
+}
+
+.tattoo-gallery__heading p {
+  margin: 0 3vw 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.tattoo-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 84px 2.2vw;
+}
+
+.tattoo-item {
+  width: 100%;
+  min-width: 0;
+}
+
+.tattoo-item .work-item__image {
+  height: auto;
+  aspect-ratio: auto;
+  background: #eeedeb;
+}
+
+.tattoo-item .work-item__image > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+}
+
+.tattoo-item--01 { grid-column: 1 / span 4; margin-top: 0; }
+.tattoo-item--02 { grid-column: 6 / span 3; margin-top: 120px; }
+.tattoo-item--03 { grid-column: 10 / span 3; margin-top: 235px; }
+.tattoo-item--04 { grid-column: 2 / span 3; margin-top: 30px; }
+.tattoo-item--05 { grid-column: 6 / span 5; margin-top: 65px; }
+.tattoo-item--06 { grid-column: 1 / span 3; margin-top: 100px; }
+.tattoo-item--07 { grid-column: 5 / span 4; margin-top: 155px; }
+.tattoo-item--08 { grid-column: 10 / span 3; margin-top: 40px; }
+.tattoo-item--09 { grid-column: 3 / span 5; margin-top: 95px; }
+
+.tattoo-item[data-hover-effect="focus"]:hover .work-item__image > img,
+.tattoo-item[data-hover-effect="focus"]:focus-visible .work-item__image > img {
+  filter: contrast(1.08) brightness(1.025);
+  transform: scale(1.025);
+}
+
+.tattoo-item[data-hover-effect="sweep"]:hover .work-item__image > img,
+.tattoo-item[data-hover-effect="sweep"]:focus-visible .work-item__image > img {
+  clip-path: inset(0 0 0 4%);
+  transform: translateX(5px) scale(1.035);
+}
+
+@media (max-width: 800px) {
+  .tattoo-gallery {
+    padding-bottom: 120px;
+  }
+
+  .tattoo-gallery__heading {
+    align-items: start;
+    flex-direction: column;
+    margin: 76px 0 60px;
+  }
+
+  .tattoo-gallery__heading .display-title {
+    font-size: clamp(55px, 11vw, 90px);
+  }
+
+  .tattoo-gallery__heading p {
+    align-self: flex-end;
+  }
+
+  .tattoo-gallery__grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 58px 3vw;
+  }
+
+  .tattoo-item--01 { grid-column: 1 / span 5; }
+  .tattoo-item--02 { grid-column: 6 / span 3; margin-top: 90px; }
+  .tattoo-item--03 { grid-column: 2 / span 4; margin-top: 10px; }
+  .tattoo-item--04 { grid-column: 6 / span 3; margin-top: 75px; }
+  .tattoo-item--05 { grid-column: 2 / span 6; margin-top: 25px; }
+  .tattoo-item--06 { grid-column: 1 / span 4; margin-top: 40px; }
+  .tattoo-item--07 { grid-column: 5 / span 4; margin-top: 95px; }
+  .tattoo-item--08 { grid-column: 2 / span 4; margin-top: 10px; }
+  .tattoo-item--09 { grid-column: 5 / span 4; margin-top: 55px; }
+}
+
+@media (max-width: 520px) {
+  .tattoo-gallery {
+    padding-top: 80px;
+    padding-bottom: 90px;
+  }
+
+  .tattoo-gallery__heading {
+    margin: 60px 0 45px;
+  }
+
+  .tattoo-gallery__heading .display-title {
+    font-size: clamp(47px, 12vw, 66px);
+  }
+
+  .tattoo-gallery__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 42px 12px;
+  }
+
+  .tattoo-item--01 { grid-column: 1 / span 5; margin-top: 0; }
+  .tattoo-item--02 { grid-column: 2 / span 5; margin-top: 0; }
+  .tattoo-item--03 { grid-column: 1 / span 4; margin-top: 0; }
+  .tattoo-item--04 { grid-column: 3 / span 4; margin-top: 0; }
+  .tattoo-item--05 { grid-column: 1 / span 6; margin-top: 0; }
+  .tattoo-item--06 { grid-column: 2 / span 5; margin-top: 0; }
+  .tattoo-item--07 { grid-column: 1 / span 4; margin-top: 0; }
+  .tattoo-item--08 { grid-column: 3 / span 4; margin-top: 0; }
+  .tattoo-item--09 { grid-column: 1 / span 5; margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tattoo-item[data-hover-effect] .work-item__image,
+  .tattoo-item[data-hover-effect] .work-item__image > img {
+    transform: none;
+    transition: none;
+  }
+
+  .tattoo-item[data-hover-effect="sweep"] .work-item__image > img {
+    clip-path: none;
+  }
+}

@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  --ink: #0A0A0A;
+  --paper: #FFFFFF;
+  --surface-alt: #F5F5F3;
+  --sticker-ink: #080808;
+  --muted: #555555;
+  --line: rgba(10, 10, 10, 0.16);
+  --accent: #762f32;
+  --serif: "Bodoni 72", "Didot", "Times New Roman", serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "DM Mono", "Courier New", monospace;
+  --gutter: clamp(22px, 5vw, 76px);
+}

@@ -1,0 +1,200 @@
+.monumental-art {
+  position: relative;
+  height: 170svh;
+  background:
+    radial-gradient(ellipse at 50% 49%, rgba(10, 10, 10, 0.03), transparent 52%),
+    var(--paper);
+}
+
+.monumental-art__sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  min-height: 620px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  padding: 92px var(--gutter) 27px;
+}
+
+.monumental-art__topline,
+.monumental-art__folio,
+.monumental-art__index,
+.monumental-art__frame figcaption {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.monumental-art__topline,
+.monumental-art__folio {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.monumental-art__stage {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  isolation: isolate;
+}
+
+.monumental-art__word {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  z-index: 2;
+  color: rgba(10, 10, 10, 0.24);
+  font-family: var(--serif);
+  font-size: clamp(120px, 24vw, 370px);
+  font-weight: 400;
+  letter-spacing: -0.1em;
+  line-height: 0.75;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+.monumental-art__frame {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(94vw, 1600px);
+  height: min(82svh, 900px);
+  place-items: center;
+  margin: 0;
+  overflow: hidden;
+  will-change: clip-path, transform;
+}
+
+.monumental-art__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+}
+
+.monumental-art--inset .monumental-art__frame {
+  clip-path: inset(16% 18% 15%);
+  transform: translate3d(0, 4vh, 0) scale(0.86);
+}
+
+.monumental-art--inset .monumental-art__frame img {
+  transform: scale(1.12) translateY(2%);
+}
+
+.monumental-art--wipe .monumental-art__frame {
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(5vw, 0, 0) scale(0.94);
+}
+
+.monumental-art--wipe .monumental-art__frame img {
+  transform: scale(1.12) translateX(-3%);
+}
+
+.monumental-art--radial .monumental-art__frame {
+  clip-path: circle(0% at 50% 50%);
+  transform: translate3d(0, 3vh, 0) scale(0.88);
+}
+
+.monumental-art--radial .monumental-art__frame img {
+  transform: scale(1.18) translateY(2%);
+}
+
+.monumental-art__index {
+  position: absolute;
+  right: 2vw;
+  bottom: 8%;
+  z-index: 3;
+  color: var(--muted);
+}
+
+.monumental-art__folio {
+  padding-top: 19px;
+}
+
+@media (max-width: 800px) {
+  .monumental-art {
+    height: 160svh;
+  }
+
+  .monumental-art__sticky {
+    min-height: 540px;
+    padding-top: 84px;
+  }
+
+  .monumental-art__frame {
+    width: 96vw;
+    height: min(76svh, 760px);
+  }
+
+  .monumental-art__word {
+    font-size: clamp(100px, 28vw, 280px);
+  }
+}
+
+@media (max-width: 520px) {
+  .monumental-art {
+    height: 145svh;
+  }
+
+  .monumental-art__sticky {
+    min-height: 520px;
+    padding: 82px 19px 22px;
+  }
+
+  .monumental-art__topline,
+  .monumental-art__folio,
+  .monumental-art__index {
+    font-size: 7px;
+  }
+
+  .monumental-art__frame {
+    width: calc(100% + 38px);
+    height: 72svh;
+  }
+
+  .monumental-art__stage {
+    min-width: 0;
+  }
+
+  .monumental-art__word {
+    font-size: 30vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monumental-art {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .monumental-art__sticky {
+    position: relative;
+    min-height: 100svh;
+  }
+
+  .monumental-art__frame,
+  .monumental-art--inset .monumental-art__frame,
+  .monumental-art--wipe .monumental-art__frame,
+  .monumental-art--radial .monumental-art__frame {
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .monumental-art__frame img {
+    transform: none !important;
+  }
+
+  .monumental-art__word {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
