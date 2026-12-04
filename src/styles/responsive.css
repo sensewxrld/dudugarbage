@@ -112,7 +112,12 @@
   .contact__content { margin-top: 100px; }
   .site-footer { grid-template-columns: 1fr 1fr; row-gap: 22px; }
   .site-footer > :nth-child(3) { justify-self: start; }
-  .site-footer > :last-child { justify-self: end; }
+  .site-footer > :nth-child(4) { justify-self: end; }
+  .site-footer .footer-credit {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+  }
 }
 
 @media (max-width: 520px) {

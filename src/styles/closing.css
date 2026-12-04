@@ -156,12 +156,27 @@
 
 .site-footer {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: auto 1fr auto auto auto;
   align-items: center;
+  column-gap: 24px;
   min-height: 120px;
   padding: 25px var(--gutter);
   border-top: 1px solid var(--line);
   color: var(--muted);
+}
+
+.footer-credit {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  text-align: right;
+  text-transform: none;
+}
+
+.footer-credit strong {
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .footer-logo {
