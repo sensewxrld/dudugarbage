@@ -13,16 +13,16 @@
     <link rel="stylesheet" href="src/styles/variables.css" />
     <link rel="stylesheet" href="src/styles/global.css" />
     <link rel="stylesheet" href="src/styles/hero.css" />
-    <link rel="stylesheet" href="src/styles/editorial.css?v=2" />
-    <link rel="stylesheet" href="src/styles/portfolio.css" />
-    <link rel="stylesheet" href="src/styles/tattoo-gallery.css" />
+    <link rel="stylesheet" href="src/styles/editorial.css?v=3" />
+    <link rel="stylesheet" href="src/styles/portfolio.css?v=2" />
+    <link rel="stylesheet" href="src/styles/tattoo-gallery.css?v=2" />
     <link rel="stylesheet" href="src/styles/style-note.css" />
     <link rel="stylesheet" href="src/styles/monumental-art.css" />
     <link rel="stylesheet" href="src/styles/horizontal-gallery.css" />
     <link rel="stylesheet" href="src/styles/closing.css" />
-    <link rel="stylesheet" href="src/styles/interface.css" />
-    <link rel="stylesheet" href="src/styles/audio-player.css?v=3" />
-    <link rel="stylesheet" href="src/styles/responsive.css" />
+    <link rel="stylesheet" href="src/styles/interface.css?v=2" />
+    <link rel="stylesheet" href="src/styles/audio-player.css?v=5" />
+    <link rel="stylesheet" href="src/styles/responsive.css?v=6" />
     <link rel="stylesheet" href="src/styles/typography-flicker.css?v=4" />
     <script type="module" src="src/main.js"></script>
   </head>
@@ -115,7 +115,12 @@
               <span class="title-indent">a superfície.</span>
             </h1>
             <div class="about__aside" data-reveal="drift">
-              <span class="ornament-mark" aria-hidden="true">✳</span>
+              <span class="ornament-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false">
+                  <path d="M24 4v40M4 24h40M10 10l28 28M38 10 10 38" />
+                  <circle cx="24" cy="24" r="5" />
+                </svg>
+              </span>
               <p>
                 Um arquivo visual de desenhos, símbolos e ideias em construção.
                 Cada linha abre espaço para uma nova forma.
@@ -496,8 +501,8 @@
     <aside class="sound-player" aria-label="Player de música">
       <audio class="sound-player__audio" src="assets/music/Swimming in Fountains_spotdown.org.mp3" preload="auto" autoplay loop></audio>
       <button class="sound-player__toggle" type="button" aria-label="Tocar música — Swimming in Fountains" aria-pressed="false">
-        <span class="sound-player__play" aria-hidden="true">▶</span>
-        <span class="sound-player__pause" aria-hidden="true">Ⅱ</span>
+        <span class="sound-player__play" aria-hidden="true"></span>
+        <span class="sound-player__pause" aria-hidden="true"></span>
       </button>
       <div class="sound-player__details">
         <span class="sound-player__title" aria-hidden="true">Swimming in Fountains</span>
@@ -506,7 +511,7 @@
     </aside>
 
     <dialog class="art-dialog" aria-label="Visualização da obra">
-      <button class="art-dialog__close" type="button" aria-label="Fechar visualização">FECHAR <span>×</span></button>
+      <button class="art-dialog__close" type="button" aria-label="Fechar visualização">FECHAR <span class="icon-close" aria-hidden="true"></span></button>
       <div class="art-dialog__media">
         <img src="" alt="" />
         <span class="art-dialog__lens" aria-hidden="true">

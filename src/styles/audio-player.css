@@ -94,17 +94,28 @@
 
 .sound-player__play,
 .sound-player__pause {
-  font-size: 11px;
-  line-height: 1;
+  display: block;
 }
 
 .sound-player__play {
-  padding-left: 2px;
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid currentColor;
 }
 
 .sound-player__pause {
   display: none;
-  font-size: 13px;
+  width: 11px;
+  height: 12px;
+  background: linear-gradient(
+    to right,
+    currentColor 0 3px,
+    transparent 3px 8px,
+    currentColor 8px 11px
+  );
 }
 
 .sound-player.is-playing .sound-player__play {
@@ -161,8 +172,8 @@
 
 @media (max-width: 520px) {
   .sound-player {
-    right: 12px;
-    bottom: 12px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
 

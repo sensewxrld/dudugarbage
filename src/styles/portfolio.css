@@ -60,9 +60,13 @@
 }
 
 .filter-button.is-active::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
   margin-right: 7px;
-  color: var(--accent);
-  content: "✳";
+  background: var(--accent);
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+  content: "";
 }
 
 .filter-button sup {

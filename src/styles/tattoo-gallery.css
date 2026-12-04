@@ -131,19 +131,19 @@
   }
 
   .tattoo-gallery__grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 42px 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
   }
 
-  .tattoo-item--01 { grid-column: 1 / span 5; margin-top: 0; }
-  .tattoo-item--02 { grid-column: 2 / span 5; margin-top: 0; }
-  .tattoo-item--03 { grid-column: 1 / span 4; margin-top: 0; }
-  .tattoo-item--04 { grid-column: 3 / span 4; margin-top: 0; }
-  .tattoo-item--05 { grid-column: 1 / span 6; margin-top: 0; }
-  .tattoo-item--06 { grid-column: 2 / span 5; margin-top: 0; }
-  .tattoo-item--07 { grid-column: 1 / span 4; margin-top: 0; }
-  .tattoo-item--08 { grid-column: 3 / span 4; margin-top: 0; }
-  .tattoo-item--09 { grid-column: 1 / span 5; margin-top: 0; }
+  .tattoo-gallery__grid .tattoo-item {
+    grid-column: 1;
+    width: min(100%, 390px);
+    margin: 0;
+  }
+
+  .tattoo-gallery__grid .tattoo-item:nth-child(even) {
+    justify-self: end;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

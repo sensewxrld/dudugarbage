@@ -72,7 +72,16 @@
   display: block;
   margin-bottom: 24px;
   color: var(--accent);
-  font-size: 26px;
+}
+
+.ornament-mark svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.3;
 }
 
 .about__aside p,
