@@ -2,6 +2,8 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export function initScrollEffects() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let compactLayout = window.matchMedia("(max-width: 800px)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const revealItems = [...document.querySelectorAll("[data-reveal]")];
   const hero = document.querySelector(".hero");
   const heroLockup = document.querySelector(".hero__lockup");
@@ -15,16 +17,30 @@ export function initScrollEffects() {
   let frameRequested = false;
   let pendingFrame = 0;
   let galleryDistance = 0;
+  const revealObserver = !reducedMotion && "IntersectionObserver" in window
+    ? new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" })
+    : null;
 
   function revealVisibleItems() {
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    if (revealObserver) {
+      revealItems.forEach((item) => revealObserver.observe(item));
+      return;
+    }
+
     revealItems.forEach((item) => {
-      if (item.classList.contains("is-visible")) return;
       const bounds = item.getBoundingClientRect();
-      const verticallyVisible = bounds.top < window.innerHeight * 0.92 && bounds.bottom > 0;
-      const horizontallyVisible = item.dataset.reveal !== "gallery"
-        || (bounds.left < window.innerWidth * 0.92 && bounds.right > 0);
-      if (verticallyVisible && horizontallyVisible) {
+      if (bounds.top < window.innerHeight * 0.92 && bounds.bottom > 0) {
         item.classList.add("is-visible");
       }
     });
@@ -33,20 +49,28 @@ export function initScrollEffects() {
   function updateScrollState() {
     frameRequested = false;
     pendingFrame = 0;
-    revealVisibleItems();
+    updateHorizontalGallery();
 
     const viewportHeight = window.innerHeight;
-    const heroRange = Math.max(1, hero.offsetHeight - viewportHeight);
-    const heroProgress = reducedMotion
-      ? 0
-      : clamp(-hero.getBoundingClientRect().top / heroRange, 0, 1);
-    heroLockup.style.transform =
-      `translate(-50%, calc(-50% + ${heroProgress * 27}vh)) scale(${1 - heroProgress * 0.61})`;
-    heroLockup.style.opacity = String(1 - heroProgress * 0.14);
-    stickerField.style.opacity = String(1 - heroProgress * 0.74);
+    const heroBounds = hero.getBoundingClientRect();
+    if (heroBounds.bottom > 0 && heroBounds.top < viewportHeight) {
+      const heroRange = Math.max(1, hero.offsetHeight - viewportHeight);
+      const heroProgress = reducedMotion
+        ? 0
+        : clamp(-heroBounds.top / heroRange, 0, 1);
+      heroLockup.style.transform =
+        `translate(-50%, calc(-50% + ${heroProgress * 27}vh)) scale(${1 - heroProgress * 0.61})`;
+      heroLockup.style.opacity = String(1 - heroProgress * 0.14);
+      stickerField.style.opacity = String(1 - heroProgress * 0.74);
+    }
 
-    monumentalSections.forEach((section) => updateMonumentalArt(section, viewportHeight));
-    updateParallaxItems(viewportHeight);
+    monumentalSections.forEach((section) => {
+      const bounds = section.getBoundingClientRect();
+      if (bounds.bottom > 0 && bounds.top < viewportHeight) {
+        updateMonumentalArt(section, viewportHeight);
+      }
+    });
+    if (finePointer) updateParallaxItems(viewportHeight);
   }
 
   function getProgress(section, viewportHeight) {
@@ -120,7 +144,7 @@ export function initScrollEffects() {
   }
 
   function measureHorizontalGallery() {
-    if (reducedMotion) {
+    if (reducedMotion || compactLayout) {
       galleryDistance = 0;
       horizontalGallery.style.removeProperty("height");
       return;
@@ -131,6 +155,16 @@ export function initScrollEffects() {
   }
 
   function updateHorizontalGallery() {
+    if (compactLayout) {
+      const maxScroll = galleryViewport.scrollWidth - galleryViewport.clientWidth;
+      const progress = maxScroll > 0
+        ? clamp(galleryViewport.scrollLeft / maxScroll, 0, 1)
+        : 0;
+      galleryProgress.style.transform = `scaleX(${progress})`;
+      galleryProgress.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+      return;
+    }
+
     const progress = reducedMotion || galleryDistance === 0
       ? 0
       : clamp(-horizontalGallery.getBoundingClientRect().top / galleryDistance, 0, 1);
@@ -140,30 +174,43 @@ export function initScrollEffects() {
   }
 
   function handleResize() {
+    const shouldUseCompactLayout = window.matchMedia("(max-width: 800px)").matches;
+    if (compactLayout !== shouldUseCompactLayout) {
+      compactLayout = shouldUseCompactLayout;
+      if (compactLayout) {
+        galleryViewport.addEventListener("scroll", updateHorizontalGallery, { passive: true });
+      } else {
+        galleryViewport.removeEventListener("scroll", updateHorizontalGallery);
+      }
+    }
+
     measureHorizontalGallery();
     requestUpdate();
   }
 
   function requestUpdate() {
-    updateHorizontalGallery();
     if (frameRequested) return;
     frameRequested = true;
     pendingFrame = requestAnimationFrame(updateScrollState);
   }
 
-  if (reducedMotion) {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
-  }
-
+  revealVisibleItems();
   measureHorizontalGallery();
   updateHorizontalGallery();
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", handleResize, { passive: true });
+  if (compactLayout) {
+    galleryViewport.addEventListener("scroll", updateHorizontalGallery, { passive: true });
+  }
   updateScrollState();
 
   return () => {
     window.removeEventListener("scroll", requestUpdate);
     window.removeEventListener("resize", handleResize);
+    if (compactLayout) {
+      galleryViewport.removeEventListener("scroll", updateHorizontalGallery);
+    }
+    if (revealObserver) revealObserver.disconnect();
     if (pendingFrame) cancelAnimationFrame(pendingFrame);
   };
 }

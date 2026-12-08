@@ -194,7 +194,24 @@
   .horizontal-gallery__intro h2 { font-size: 39px; }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (max-width: 800px), (pointer: coarse) {
+  .grain {
+    display: none;
+  }
+
+  .hero__logo {
+    filter: none;
+    will-change: auto;
+  }
+
+  .hero__grid {
+    display: none;
+  }
+
+  .sticker img {
+    filter: none;
+  }
+
   .cursor { display: none; }
   .sticker { cursor: default; }
 }

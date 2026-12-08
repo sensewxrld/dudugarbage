@@ -145,6 +145,9 @@ export function initStickerPhysics() {
     sticker.y = sticker.dragY + event.clientY - sticker.pointerY;
     sticker.vx = 0;
     sticker.vy = 0;
+    if (!finePointer) {
+      sticker.element.style.transform = `translate3d(${sticker.x}px, ${sticker.y}px, 0)`;
+    }
   }
 
   function releaseSticker(sticker) {
@@ -181,7 +184,7 @@ export function initStickerPhysics() {
 
   function animate(time) {
     animationFrame = 0;
-    if (!isVisible || document.hidden || reducedMotion) return;
+    if (!isVisible || document.hidden || reducedMotion || !finePointer) return;
     const delta = Math.min(32, time - (lastTime || time));
     lastTime = time;
     const response = Math.min(1, delta / 16.67);
@@ -235,7 +238,7 @@ export function initStickerPhysics() {
 
   function setVisible(visible) {
     isVisible = visible;
-    if (visible && !reducedMotion && !document.hidden && !animationFrame) {
+    if (visible && !reducedMotion && finePointer && !document.hidden && !animationFrame) {
       lastTime = 0;
       animationFrame = requestAnimationFrame(animate);
     } else if ((!visible || document.hidden) && animationFrame) {
